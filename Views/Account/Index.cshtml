@@ -1,0 +1,78 @@
+@model User
+@{
+    ViewData["Title"] = "Your Account";
+
+    string Show(string? value) => string.IsNullOrWhiteSpace(value) ? "Not Provided" : value;
+    string Muted(string? value) => string.IsNullOrWhiteSpace(value) ? "muted" : "";
+    var firstName = (Model.FullName ?? Model.Username ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+}
+
+@section HeaderRight {
+    <div class="header-user">
+        <a asp-action="Login" title="Login" class="header-user-link">
+            <strong>Your Account</strong>
+            <span>@Model.FullName</span>
+        </a>
+    </div>
+}
+
+<div class="account-layout">
+    <aside class="side-card">
+        <strong>Hi, @firstName</strong>
+        <span>@Model.Email</span>
+    </aside>
+
+    <section class="info-card">
+        <h2>Basic Information</h2>
+        <p class="section-sub">Make Sure This Information Matches Your Travel ID, Like Your Passport Or License.</p>
+
+        <div class="grid">
+            <div class="item">
+                <div class="label">Full Name</div>
+                <div class="value">@Show(Model.FullName)</div>
+            </div>
+            <div class="item">
+                <div class="label">Date Of Birth</div>
+                <div class="value @Muted(Model.DateOfBirth)">@Show(Model.DateOfBirth)</div>
+            </div>
+            <div class="item">
+                <div class="label">Bio</div>
+                <div class="value @Muted(Model.Bio)">@Show(Model.Bio)</div>
+            </div>
+            <div class="item">
+                <div class="label">Disability</div>
+                <div class="value">@Show(Model.Disability)</div>
+            </div>
+            <div class="item">
+                <div class="label">Accessibility Needs</div>
+                <div class="value @Muted(Model.AccessibilityNeeds)">@Show(Model.AccessibilityNeeds)</div>
+            </div>
+            <div class="item">
+                <div class="label">Gender</div>
+                <div class="value @Muted(Model.Gender)">@Show(Model.Gender)</div>
+            </div>
+        </div>
+
+        <h2 class="contact-title">Contact</h2>
+        <p class="section-sub">Receive Account Activity Alerts And Trip Updates By Sharing This Information.</p>
+
+        <div class="grid contact-grid">
+            <div class="item">
+                <div class="label">Mobile Number</div>
+                <div class="value @Muted(Model.MobileNumber)">@Show(Model.MobileNumber)</div>
+            </div>
+            <div class="item item-right">
+                <div class="label">Email</div>
+                <div class="value light">@Model.Email</div>
+            </div>
+            <div class="item">
+                <div class="label">Emergency Contact</div>
+                <div class="value">@Model.EmergencyContact</div>
+            </div>
+            <div class="item item-right">
+                <div class="label">Address</div>
+                <div class="value light">@Show(Model.Address)</div>
+            </div>
+        </div>
+    </section>
+</div>

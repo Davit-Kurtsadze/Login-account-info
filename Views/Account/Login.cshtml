@@ -1,0 +1,28 @@
+@model User
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-card">
+    <form asp-action="Login" method="post" class="login-form" novalidate>
+        <h1>Login</h1>
+        <p class="subtitle">Login to access your Easyset24 account</p>
+
+        @if (ViewBag.LoginError != null)
+        {
+            <div class="alert-error">@ViewBag.LoginError</div>
+        }
+
+        <label asp-for="Username">Username</label>
+        <input asp-for="Username" placeholder="Username" autocomplete="username" />
+        <span asp-validation-for="Username" class="field-error"></span>
+
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" type="password" placeholder="Password" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="field-error"></span>
+
+        <button type="submit" class="btn-primary">Login</button>
+
+        <p class="register-text">Don't have an account in EasySet24 yet? <a href="#">Register</a> !</p>
+    </form>
+</div>
